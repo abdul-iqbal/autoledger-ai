@@ -2,9 +2,32 @@
 
 ## AI-Powered Accounting Assistant
 
-AutoLedger AI is an intelligent accounting automation platform designed to reduce manual bookkeeping work by leveraging Artificial Intelligence, document processing, voice interactions, and workflow automation.
+AutoLedger AI is a client-safe finance-operations engineering project exploring controlled invoice intake, validation, classification, human approval, and ERP posting.
 
-The platform aims to transform invoices, receipts, emails, PDFs, spreadsheets, and voice conversations into structured accounting workflows and ERP-ready transactions.
+The repository now includes a runnable Python vertical slice. It accepts structured synthetic invoice data, validates it, detects duplicates, proposes an account, requires a named human reviewer, and posts only approved invoices to a deterministic mock ERP adapter.
+
+## Implemented Vertical Slice
+
+- Deterministic invoice validation with decimal-safe amounts and currency checks
+- Vendor/invoice-number duplicate detection
+- Transparent rule-based account suggestion
+- Explicit `received → needs_review → approved/rejected → posted` control boundary
+- Human reviewer required before the ERP adapter can run
+- Append-only-in-practice audit events for every workflow decision
+- Six unit tests covering validation, duplicates, approval, rejection, posting, and audit history
+- GitHub Actions verification on Python 3.11–3.13
+
+Run it locally:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+python -m unittest discover -s tests -v
+python -m autoledger.demo
+```
+
+This is deliberately a narrow workflow sample—not a production accounting product. OCR, model-based extraction, persistent storage, provider integrations, and real ERP writes remain planned work.
 
 ---
 
@@ -99,7 +122,7 @@ AutoLedger AI is planned as a modular architecture consisting of:
 
 ## Current Status
 
-Project Planning & Architecture Phase
+Runnable workflow vertical slice plus product and architecture documentation. The screenshots remain design concepts rather than evidence of a deployed product.
 
 ---
 
