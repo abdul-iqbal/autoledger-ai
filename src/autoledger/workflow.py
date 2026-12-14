@@ -87,8 +87,8 @@ class InvoiceWorkflow:
             amount = Decimal(str(payload["amount"]))
         except (InvalidOperation, ValueError) as exc:
             raise ValidationError("Amount must be a valid decimal.") from exc
-        if amount <= 0:
-            raise ValidationError("Amount must be greater than zero.")
+        if not amount.is_finite() or amount <= 0:
+            raise ValidationError("Amount must be a finite decimal greater than zero.")
 
         currency = str(payload["currency"]).upper().strip()
         if len(currency) != 3 or not currency.isalpha():

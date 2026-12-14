@@ -22,8 +22,9 @@ class InvoiceWorkflowTest(unittest.TestCase):
         self.assertEqual("invoice_ingested", invoice.audit_events[0].event)
 
     def test_invalid_amount_is_rejected(self) -> None:
-        with self.assertRaises(ValidationError):
-            self.workflow.ingest({**self.payload, "amount": "0"})
+        for amount in ("0", "NaN", "Infinity"):
+            with self.subTest(amount=amount), self.assertRaises(ValidationError):
+                self.workflow.ingest({**self.payload, "amount": amount})
 
     def test_duplicate_vendor_invoice_pair_is_rejected(self) -> None:
         self.workflow.ingest(self.payload)

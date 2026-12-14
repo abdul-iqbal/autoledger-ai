@@ -13,7 +13,7 @@ The repository now includes a runnable Python vertical slice. It accepts structu
 - Transparent rule-based account suggestion
 - Explicit `received → needs_review → approved/rejected → posted` control boundary
 - Human reviewer required before the ERP adapter can run
-- Append-only-in-practice audit events for every workflow decision
+- Ordered audit events for every workflow decision
 - Six unit tests covering validation, duplicates, approval, rejection, posting, and audit history
 - GitHub Actions verification on Python 3.11–3.13
 
