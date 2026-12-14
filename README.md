@@ -1,5 +1,7 @@
 # AutoLedger AI
 
+[![Tests](https://github.com/abdul-iqbal/autoledger-ai/actions/workflows/tests.yml/badge.svg)](https://github.com/abdul-iqbal/autoledger-ai/actions/workflows/tests.yml)
+
 ## AI-Powered Accounting Assistant
 
 AutoLedger AI is a client-safe finance-operations engineering project exploring controlled invoice intake, validation, classification, human approval, and ERP posting.
@@ -158,3 +160,7 @@ Abdul Iqbal
 Forward Deployed Engineer | Applied AI Engineer | AI Solutions Engineer | Founder, AI with Abdul
 
 https://AIwithAbdul.com
+
+## License and security
+
+The runnable sample code is available under the [MIT License](LICENSE). Please report suspected vulnerabilities using the [security policy](SECURITY.md).
