@@ -130,8 +130,8 @@ Project Planning & Architecture Phase
 
 ## Founder
 
-Abdul Basit Iqbal
+Abdul Iqbal
 
-AI Solutions Engineer | Founder & AI Solutions Architect
+Forward Deployed Engineer | Applied AI Engineer | AI Solutions Engineer | Founder, AI with Abdul
 
-https://www.gcc-marketing.com
+https://AIwithAbdul.com
